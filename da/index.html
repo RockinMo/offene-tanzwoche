@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schön, dass du da bist! | Offene Tanzwoche | majema DANCECENTER</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/montserrat-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:900; font-display:swap; src:url('/fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
+  :root { --rot:#d61a26; --schwarz:#0b0b0b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Montserrat',system-ui,sans-serif; background:var(--schwarz); color:#fff; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 20px; }
+  header { padding:18px 0; border-bottom:1px solid #222; }
+  header img { display:block; height:44px; width:auto; }
+  .intro { padding:32px 0 24px; }
+  .kicker { display:inline-block; background:var(--rot); font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; }
+  h1 { font-size:clamp(34px,10vw,56px); line-height:1; font-weight:900; text-transform:uppercase; margin:16px 0 12px; }
+  h1 span { color:var(--rot); }
+  .intro p { color:#ddd; font-size:16px; }
+  #formbox iframe { width:100%; border:0; display:block; height:1000px; background:var(--schwarz); }
+  .hinweis { font-size:13px; color:#999; margin-top:12px; }
+  .hinweis a, .mehr a { color:#fff; }
+  .mehr { text-align:center; padding:28px 0 40px; font-size:14px; color:#aaa; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/"><img src="/logo-negativ.png" alt="majema DANCECENTER" width="154" height="44"></a></div></header>
+<main class="wrap">
+  <div class="intro">
+    <span class="kicker">Offene Tanzwoche</span>
+    <h1>Schön, dass du <span>da</span> bist!</h1>
+    <p>Trag dich kurz ein – dauert nur eine Minute. Danach geht's direkt auf die Tanzfläche. Bei Kindern füllen bitte die Eltern aus.</p>
+  </div>
+  <div id="formbox"></div>
+  <p class="hinweis">Infos zum Umgang mit deinen Daten findest du in unserer <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+  <p class="mehr"><a href="/#plan">Wochenplan &amp; alle Infos zur Offenen Tanzwoche →</a></p>
+</main>
+<script>
+  const FORM_URL = "https://bodylanguage-dc.nimbuscloud.at/?r=/forms/public/show-form/27&site=7";
+  document.getElementById("formbox").innerHTML = `<iframe id="ncform" src="${FORM_URL}" title="Eintragen Offene Tanzwoche" scrolling="no" frameborder="0"></iframe>`;
+  window.addEventListener("message", function (e) {
+    if (e.origin !== new URL(FORM_URL).origin) return;
+    const f = document.getElementById("ncform"); if (!f) return;
+    const h = (e.data && typeof e.data === "object") ? parseInt(e.data.height) : parseInt(e.data);
+    if (h > 100) f.style.height = h + "px";
+  }, false);
+</script>
+</body>
+</html>
