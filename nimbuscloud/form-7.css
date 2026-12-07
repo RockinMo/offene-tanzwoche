@@ -1,5 +1,8 @@
 /* majema – Formular-Design für offene-tanzwoche.majema.net (Formular 27, Einbindung mit &site=7) */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+@font-face { font-family:'Montserrat'; font-style:normal; font-weight:400; font-display:swap; src:url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Montserrat'; font-style:normal; font-weight:600; font-display:swap; src:url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family:'Montserrat'; font-style:normal; font-weight:700; font-display:swap; src:url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family:'Montserrat'; font-style:normal; font-weight:800; font-display:swap; src:url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
 
 html, body {
   background: #0b0b0b !important;

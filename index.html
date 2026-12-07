@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offene Tanzwoche 25.–31.01.2027 | majema DANCECENTER Dortmund</title>
-<meta name="description" content="Eine Woche lang alle Kurse testen – ohne Voranmeldung. 25.–31. Januar 2027 im majema DANCECENTER Dortmund.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<title>Offene Tanzwoche 25.–28.01.2027 | majema DANCECENTER Dortmund</title>
+<meta name="description" content="Eine Woche lang alle Kurse testen – ohne Voranmeldung. 25.–28. Januar 2027 im majema DANCECENTER Dortmund.">
 <!--
   KONFIGURATION: nur FORM_URL unten im Script eintragen
   (Formular-Adresse aus Nimbuscloud, …/?r=/forms/public/show-form/XX).
   Die automatische iFrame-Höhe (sonst Aufgabe des Nimbuscloud-Header-Codes) ist unten im Script eingebaut.
 -->
 <style>
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/montserrat-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:800; font-display:swap; src:url('/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Montserrat'; font-style:normal; font-weight:900; font-display:swap; src:url('/fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
   :root { --rot:#d61a26; --schwarz:#0b0b0b; --grau:#1a1a1a; --hell:#f4f4f4; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
@@ -22,10 +25,8 @@
 
   /* Kopf */
   header { padding:18px 0; border-bottom:1px solid #222; }
-  .logo { font-weight:900; letter-spacing:.02em; font-size:20px; text-decoration:none; }
-  .logo .m { text-transform:lowercase; }
-  .logo .dc { text-transform:uppercase; font-weight:600; letter-spacing:.18em; font-size:12px; margin-left:4px; }
-  /* [PRÜFEN: echtes Logo als Datei logo.svg/png einbinden statt Textlogo] */
+  .logo { display:inline-block; }
+  .logo img { display:block; height:44px; width:auto; }
 
   /* Hero */
   .hero { padding:48px 0 40px; }
@@ -50,8 +51,8 @@
   .steps small { color:#bbb; font-size:14px; }
 
   /* Wochenplan */
-  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px; -webkit-overflow-scrolling:touch; }
-  .tab { flex:0 0 auto; background:var(--grau); border:1px solid #333; color:#fff; font:inherit; font-weight:700; font-size:14px; padding:10px 14px; cursor:pointer; }
+  .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding-bottom:6px; margin-bottom:14px; -webkit-overflow-scrolling:touch; }
+  .tab { text-align:center; background:var(--grau); border:1px solid #333; color:#fff; font:inherit; font-weight:700; font-size:14px; padding:10px 14px; cursor:pointer; }
   .tab[aria-selected="true"] { background:var(--rot); border-color:var(--rot); }
   .kurs { display:flex; gap:14px; align-items:flex-start; background:var(--grau); padding:14px; margin-bottom:8px; border-left:4px solid var(--rot); }
   .kurs .zeit { font-weight:800; min-width:96px; font-variant-numeric:tabular-nums; }
@@ -89,7 +90,7 @@
 
 <header>
   <div class="wrap">
-    <a class="logo" href="https://majema.net"><span class="m">majema</span><span class="dc">DANCECENTER</span></a>
+    <a class="logo" href="https://www.majema.net"><img src="logo-negativ.png" alt="majema DANCECENTER" width="154" height="44"></a>
   </div>
 </header>
 
@@ -97,7 +98,7 @@
   <div class="wrap hero">
     <span class="kicker">Komm einfach vorbei</span>
     <h1>Offene<br><span>Tanz</span>woche</h1>
-    <p class="datum">Mo 25. – So 31. Januar 2027</p>
+    <p class="datum">Mo 25. – Do 28. Januar 2027</p>
     <p class="lead">Eine Woche lang starten alle Kurse mit neuen Choreos – perfekt zum Einsteigen. Such dir aus, was du ausprobieren willst, und komm ohne Voranmeldung vorbei.</p>
     <div class="pills">
       <span class="pill">Ohne Voranmeldung</span>
@@ -136,7 +137,7 @@
         <p class="gross">10&nbsp;€</p>
         <p>Du hast eine majema-Gutschein-Postkarte? Dann löst du deinen Code nach der Tanzwoche ein:</p>
         <ul>
-          <li><b>Schnupperkarte kostenlos</b> (1 Monat, 3 Besuche)</li>
+          <li><b>Schnupperkarte kostenlos</b></li>
           <li><b>oder Schnuppermonat für 30 € statt 40 €</b></li>
         </ul>
         <p class="frist">Code einlösbar bis 31.01.2027 – die Schnupperkarte kannst du dann bis in den Februar nutzen.</p>
@@ -149,6 +150,7 @@
       <h2>Hier <span>eintragen</span></h2>
       <p style="margin-bottom:16px;color:#ccc">Bist du vor Ort? Dann trag dich bitte kurz ein. Bei Kindern füllen die Eltern das Formular aus.</p>
       <div class="formbox" id="formbox"></div>
+      <p class="hinweis" style="margin-top:12px">Infos zum Umgang mit deinen Daten findest du in unserer <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
       <a class="fallback" id="fallback" href="#" target="_blank" rel="noopener">Formular lädt nicht? Hier in neuem Fenster öffnen →</a>
     </div>
   </section>
@@ -187,9 +189,6 @@
       ["17:55–18:55","Kids II","9–11 Jahre"],
       ["19:05–20:05","Zumba","Fitness"],
       ["20:15–21:15","Yoga","Fitness"],
-      ["20:15–21:15","Salsa Fortgeschrittene","Paartanz"],
-      ["21:15–22:15","Salsa Einsteiger","Paartanz"],
-      ["21:15–22:15","Salsa Grundkurs","Paartanz"],
     ]},
     { tag:"Di", datum:"26.01.", kurse:[
       ["16:45–17:45","Breakdance Kids","ab 8 Jahre"],
@@ -214,9 +213,6 @@
       ["19:05–20:05","Hip-Hop 90s & 2000s",""],
       ["20:15–21:15","Dancehall",""],
     ]},
-    { tag:"Fr", datum:"29.01.", kurse:[] },
-    { tag:"Sa", datum:"30.01.", kurse:[] },
-    { tag:"So", datum:"31.01.", kurse:[] },
   ];
 
   // ===== Wochenplan =====
@@ -236,7 +232,7 @@
   // Heute vorauswählen, wenn in der Woche; sonst Montag
   const heute = new Date(), start = new Date(2027,0,25);
   const diff = Math.floor((heute - start)/864e5);
-  zeige(diff>=0 && diff<7 && PLAN[diff].kurse.length ? diff : 0);
+  zeige(diff>=0 && diff<PLAN.length ? diff : 0);
 
   // ===== Formular =====
   const box = document.getElementById("formbox"), fb = document.getElementById("fallback");
