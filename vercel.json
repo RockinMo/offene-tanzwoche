@@ -1,8 +1,29 @@
 {
   "headers": [
-    { "source": "/fonts/(.*)", "headers": [
-      { "key": "Access-Control-Allow-Origin", "value": "*" },
-      { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-    ]}
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/da/",
+      "destination": "/da",
+      "permanent": true
+    },
+    {
+      "source": "/vorort",
+      "destination": "/da",
+      "permanent": false
+    }
   ]
 }
