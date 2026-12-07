@@ -259,6 +259,25 @@
     const h = (e.data && typeof e.data === "object") ? parseInt(e.data.height) : parseInt(e.data);
     if (h > 100) f.style.height = h + "px";
   }, false);
+
+  // Nach dem Absenden (Formular wird deutlich kürzer oder lädt neu) zum Anfang des Formulars scrollen
+  let letzteHoehe = 0, ladeZaehler = 0;
+  function scrollZumFormular() {
+    const f = document.getElementById("ncform"); if (!f) return;
+    window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+  }
+  (function warte() {
+    const f = document.getElementById("ncform");
+    if (!f) return setTimeout(warte, 300);
+    f.addEventListener("load", function () { ladeZaehler++; if (ladeZaehler > 1) scrollZumFormular(); });
+  })();
+  window.addEventListener("message", function (e) {
+    if (!FORM_URL || e.origin !== new URL(FORM_URL).origin) return;
+    const h = (e.data && typeof e.data === "object") ? parseInt(e.data.height) : parseInt(e.data);
+    if (!(h > 100)) return;
+    if (letzteHoehe && h < letzteHoehe - 300) scrollZumFormular();
+    letzteHoehe = h;
+  }, false);
 </script>
 </body>
 </html>

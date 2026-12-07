@@ -158,3 +158,8 @@ label.checkbox input, label.radio input {
 #form_quelle { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
 #form_verlosung { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
 #form_verlosung label.checkbox { font-weight: 600 !important; font-size: 13px !important; border-color: #d61a26 !important; }
+
+/* Fix: Kacheln als Block statt Flex, damit Text mit Link normal umbricht */
+label.checkbox, label.radio { display: block !important; position: relative !important; padding: 14px 12px 14px 44px !important; }
+label.checkbox input, label.radio input { position: absolute !important; left: 14px !important; top: 50% !important; transform: translateY(-50%) !important; }
+label.checkbox a { display: inline !important; }
