@@ -149,3 +149,9 @@ label.checkbox input, label.radio input {
   font-size: 17px !important;
   padding: 18px !important;
 }
+
+/* Datenschutz-Hinweis & Häkchen */
+#nimbuscloud-public-form p { color: #bbbbbb !important; font-family: 'Montserrat', sans-serif !important; font-size: 13px !important; line-height: 1.5 !important; margin: 0 0 10px 0 !important; }
+#nimbuscloud-public-form p a, #nimbuscloud-public-form label a { color: #ffffff !important; text-decoration: underline !important; }
+#form_datenschutz { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
+#form_datenschutz label.checkbox { font-weight: 400 !important; font-size: 13px !important; color: #dddddd !important; }
