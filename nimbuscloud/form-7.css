@@ -155,3 +155,4 @@ label.checkbox input, label.radio input {
 #nimbuscloud-public-form p a, #nimbuscloud-public-form label a { color: #ffffff !important; text-decoration: underline !important; }
 #form_datenschutz { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
 #form_datenschutz label.checkbox { font-weight: 400 !important; font-size: 13px !important; color: #dddddd !important; }
+#form_quelle { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
