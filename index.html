@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offene Tanzwoche 25.–31.01.2027 | majema DANCECENTER Dortmund</title>
+<meta name="description" content="Eine Woche lang alle Kurse testen – ohne Voranmeldung. 25.–31. Januar 2027 im majema DANCECENTER Dortmund.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<!--
+  KONFIGURATION: nur FORM_URL unten im Script eintragen
+  (Formular-Adresse aus Nimbuscloud, …/?r=/forms/public/show-form/XX).
+  Die automatische iFrame-Höhe (sonst Aufgabe des Nimbuscloud-Header-Codes) ist unten im Script eingebaut.
+-->
+<style>
+  :root { --rot:#d61a26; --schwarz:#0b0b0b; --grau:#1a1a1a; --hell:#f4f4f4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Montserrat',system-ui,sans-serif; background:var(--schwarz); color:#fff; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 20px; }
+
+  /* Kopf */
+  header { padding:18px 0; border-bottom:1px solid #222; }
+  .logo { font-weight:900; letter-spacing:.02em; font-size:20px; text-decoration:none; }
+  .logo .m { text-transform:lowercase; }
+  .logo .dc { text-transform:uppercase; font-weight:600; letter-spacing:.18em; font-size:12px; margin-left:4px; }
+  /* [PRÜFEN: echtes Logo als Datei logo.svg/png einbinden statt Textlogo] */
+
+  /* Hero */
+  .hero { padding:48px 0 40px; }
+  .kicker { display:inline-block; background:var(--rot); color:#fff; font-weight:800; font-size:13px; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; }
+  h1 { font-size:clamp(40px,12vw,68px); line-height:.95; font-weight:900; text-transform:uppercase; margin:18px 0 14px; }
+  h1 span { color:var(--rot); }
+  .datum { font-size:20px; font-weight:800; }
+  .lead { margin-top:14px; font-size:17px; color:#ddd; }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .pill { border:1px solid #444; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; }
+  .cta { display:block; text-align:center; margin-top:28px; background:var(--rot); color:#fff; text-decoration:none; font-weight:800; font-size:17px; padding:16px; text-transform:uppercase; letter-spacing:.06em; }
+
+  section { padding:40px 0; border-top:1px solid #222; }
+  h2 { font-size:26px; font-weight:900; text-transform:uppercase; margin-bottom:16px; }
+  h2 span { color:var(--rot); }
+
+  /* So läuft's */
+  .steps { list-style:none; counter-reset:s; }
+  .steps li { counter-increment:s; position:relative; padding:0 0 18px 48px; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:34px; height:34px; background:var(--rot); font-weight:900; display:grid; place-items:center; }
+  .steps b { display:block; }
+  .steps small { color:#bbb; font-size:14px; }
+
+  /* Wochenplan */
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px; -webkit-overflow-scrolling:touch; }
+  .tab { flex:0 0 auto; background:var(--grau); border:1px solid #333; color:#fff; font:inherit; font-weight:700; font-size:14px; padding:10px 14px; cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--rot); border-color:var(--rot); }
+  .kurs { display:flex; gap:14px; align-items:flex-start; background:var(--grau); padding:14px; margin-bottom:8px; border-left:4px solid var(--rot); }
+  .kurs .zeit { font-weight:800; min-width:96px; font-variant-numeric:tabular-nums; }
+  .kurs .name { font-weight:700; }
+  .kurs .info { font-size:13px; color:#aaa; }
+  .leer { color:#aaa; padding:14px; background:var(--grau); }
+  .hinweis { font-size:13px; color:#999; margin-top:10px; }
+
+  /* Gutschein */
+  .gutschein { background:#fff; color:var(--schwarz); padding:24px; position:relative; }
+  .gutschein h2 { color:var(--schwarz); }
+  .gutschein .gross { font-size:44px; font-weight:900; color:var(--rot); line-height:1; }
+  .gutschein ul { margin:14px 0 0 18px; }
+  .gutschein li { margin-bottom:6px; }
+  .gutschein .frist { margin-top:14px; font-weight:800; }
+
+  /* Formular */
+  .formbox { background:#fff; border-radius:0; min-height:200px; }
+  .formbox iframe { width:100%; border:0; display:block; height:900px; }
+  .fallback { display:block; text-align:center; margin-top:12px; font-size:14px; color:#ccc; }
+
+  /* FAQ */
+  details { background:var(--grau); margin-bottom:8px; padding:14px 16px; }
+  summary { font-weight:700; cursor:pointer; list-style:none; }
+  summary::after { content:"+"; float:right; color:var(--rot); font-weight:900; }
+  details[open] summary::after { content:"–"; }
+  details p { margin-top:8px; color:#ccc; font-size:15px; }
+
+  footer { padding:32px 0 48px; border-top:1px solid #222; font-size:14px; color:#aaa; }
+  footer a { color:#fff; }
+  footer .links { margin-top:12px; display:flex; gap:16px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://majema.net"><span class="m">majema</span><span class="dc">DANCECENTER</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="kicker">Komm einfach vorbei</span>
+    <h1>Offene<br><span>Tanz</span>woche</h1>
+    <p class="datum">Mo 25. – So 31. Januar 2027</p>
+    <p class="lead">Eine Woche lang starten alle Kurse mit neuen Choreos – perfekt zum Einsteigen. Such dir aus, was du ausprobieren willst, und komm ohne Voranmeldung vorbei.</p>
+    <div class="pills">
+      <span class="pill">Ohne Voranmeldung</span>
+      <span class="pill">Neue Choreos</span>
+      <span class="pill">Für Anfänger</span>
+      <span class="pill">Kids, Teens &amp; Erwachsene</span>
+    </div>
+    <a class="cta" href="#plan">Wochenplan ansehen</a>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>So <span>läuft's</span></h2>
+      <ol class="steps">
+        <li><b>Kurs aussuchen</b><small>Unten im Wochenplan findest du alle Kurse der Woche.</small></li>
+        <li><b>Vorbeikommen</b><small>Bequeme Sportsachen, saubere Hallenschuhe und etwas zu trinken mitbringen. Am besten 10 Minuten vorher da sein.</small></li>
+        <li><b>Kurz eintragen</b><small>Vor Ort den QR-Code scannen und das kurze Formular ausfüllen – dauert eine Minute.</small></li>
+        <li><b>Tanzen!</b><small>Und wenn's dir gefällt: mit deinem Gutschein bis 31.01. weitermachen.</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="wrap">
+      <h2>Wochen<span>plan</span></h2>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div id="tag"></div>
+      <p class="hinweis">Alle Kurse im majema DANCECENTER, Glückaufsegenstr. 82, Dortmund. Änderungen vorbehalten.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="gutschein">
+        <h2>Danach mit Gutschein weitermachen</h2>
+        <p class="gross">10&nbsp;€</p>
+        <p>Du hast eine majema-Gutschein-Postkarte? Dann löst du deinen Code nach der Tanzwoche ein:</p>
+        <ul>
+          <li><b>Schnupperkarte kostenlos</b> (1 Monat, 3 Besuche)</li>
+          <li><b>oder Schnuppermonat für 30 € statt 40 €</b></li>
+        </ul>
+        <p class="frist">Code einlösbar bis 31.01.2027 – die Schnupperkarte kannst du dann bis in den Februar nutzen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="eintragen">
+    <div class="wrap">
+      <h2>Hier <span>eintragen</span></h2>
+      <p style="margin-bottom:16px;color:#ccc">Bist du vor Ort? Dann trag dich bitte kurz ein. Bei Kindern füllen die Eltern das Formular aus.</p>
+      <div class="formbox" id="formbox"></div>
+      <a class="fallback" id="fallback" href="#" target="_blank" rel="noopener">Formular lädt nicht? Hier in neuem Fenster öffnen →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Fragen<span>?</span></h2>
+      <details><summary>Muss ich mich vorher anmelden?</summary><p>Nein. Du kommst ohne Voranmeldung vorbei und trägst dich vor Ort kurz ins Formular ein.</p></details>
+      <details><summary>Ich habe noch nie getanzt – geht das?</summary><p>Genau dafür ist die Woche da: Alle Kurse starten mit neuen Choreos, du steigst ganz normal mit ein.</p></details>
+      <details><summary>Kann ich mehrere Kurse testen?</summary><p>Ja, so viele du möchtest.</p></details>
+      <details><summary>Ich bin schon Mitglied – darf ich Freunde mitbringen?</summary><p>Unbedingt! Bring sie einfach mit.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff">majema DANCECENTER</b><br>Glückaufsegenstr. 82 · 44265 Dortmund<br>
+    <a href="tel:+4923175810797">0231 758 107 97</a> · <a href="mailto:info.dortmund@majema.net">info.dortmund@majema.net</a></p>
+    <div class="links">
+      <a href="https://www.instagram.com/majema_insta/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Impressum</a>
+      <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== KONFIGURATION =====
+  // Formular-Adresse aus Nimbuscloud einsetzen (ggf. mit &site=1 für Designdatei "form-1"):
+  const FORM_URL = ""; // z. B. "https://majema.nimbuscloud.at/?r=/forms/public/show-form/27"
+
+  // Wochenplan 25.–31.01.2027 (Stand Nimbuscloud, 07.12.2026)
+  const PLAN = [
+    { tag:"Mo", datum:"25.01.", kurse:[
+      ["17:55–18:55","Kids II","9–11 Jahre"],
+      ["19:05–20:05","Zumba","Fitness"],
+      ["20:15–21:15","Yoga","Fitness"],
+      ["20:15–21:15","Salsa Fortgeschrittene","Paartanz"],
+      ["21:15–22:15","Salsa Einsteiger","Paartanz"],
+      ["21:15–22:15","Salsa Grundkurs","Paartanz"],
+    ]},
+    { tag:"Di", datum:"26.01.", kurse:[
+      ["16:45–17:45","Breakdance Kids","ab 8 Jahre"],
+      ["16:45–17:45","Hip-Hop First Level","Einsteiger"],
+      ["17:55–18:55","Breakdance","Fortgeschrittene"],
+      ["17:55–18:55","Sexy R&B",""],
+      ["19:05–20:05","Latin",""],
+      ["20:15–21:15","Hip-Hop Masterclass","wechselnde Trainer"],
+      ["20:15–21:15","Zumba","Fitness"],
+    ]},
+    { tag:"Mi", datum:"27.01.", kurse:[
+      ["16:45–17:45","Kids I","6–8 Jahre"],
+      ["17:55–18:55","Hip-Hop First Level","Einsteiger"],
+      ["19:05–20:05","Zumba","Fitness"],
+    ]},
+    { tag:"Do", datum:"28.01.", kurse:[
+      ["15:45–16:45","Minis","3–5 Jahre"],
+      ["16:45–17:45","Kids I","6–8 Jahre"],
+      ["16:45–17:45","Kids II","9–11 Jahre"],
+      ["17:55–18:55","Hip-Hop First Level Teens",""],
+      ["19:05–20:05","confiDANCE",""],
+      ["19:05–20:05","Hip-Hop 90s & 2000s",""],
+      ["20:15–21:15","Dancehall",""],
+    ]},
+    { tag:"Fr", datum:"29.01.", kurse:[] },
+    { tag:"Sa", datum:"30.01.", kurse:[] },
+    { tag:"So", datum:"31.01.", kurse:[] },
+  ];
+
+  // ===== Wochenplan =====
+  const tabs = document.getElementById("tabs"), tagEl = document.getElementById("tag");
+  function zeige(i){
+    [...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected", j===i));
+    const t = PLAN[i];
+    tagEl.innerHTML = t.kurse.length
+      ? t.kurse.map(([z,n,info])=>`<div class="kurs"><div class="zeit">${z}</div><div><div class="name">${n}</div>${info?`<div class="info">${info}</div>`:""}</div></div>`).join("")
+      : `<div class="leer">An diesem Tag finden keine Kurse statt.</div>`;
+  }
+  PLAN.forEach((t,i)=>{
+    const b = document.createElement("button");
+    b.className="tab"; b.setAttribute("role","tab"); b.textContent=`${t.tag} ${t.datum}`;
+    b.onclick=()=>zeige(i); tabs.appendChild(b);
+  });
+  // Heute vorauswählen, wenn in der Woche; sonst Montag
+  const heute = new Date(), start = new Date(2027,0,25);
+  const diff = Math.floor((heute - start)/864e5);
+  zeige(diff>=0 && diff<7 && PLAN[diff].kurse.length ? diff : 0);
+
+  // ===== Formular =====
+  const box = document.getElementById("formbox"), fb = document.getElementById("fallback");
+  if (FORM_URL) {
+    box.innerHTML = `<iframe id="ncform" src="${FORM_URL}" title="Eintragen Offene Tanzwoche" scrolling="no" class="nimbuscloudFrame" frameborder="0"></iframe>`;
+    fb.href = FORM_URL;
+  } else {
+    box.innerHTML = `<div style="color:#000;padding:24px;text-align:center">Formular folgt in Kürze.</div>`;
+    fb.style.display = "none";
+  }
+
+  // ===== iFrame-Höhe automatisch anpassen (wie Nimbuscloud-Header-Code) =====
+  // Das Nimbuscloud-Formular meldet seine Höhe per postMessage; nur Nachrichten von der Formular-Domain annehmen.
+  window.addEventListener("message", function (e) {
+    if (!FORM_URL) return;
+    let erlaubt; try { erlaubt = new URL(FORM_URL).origin; } catch (_) { return; }
+    if (e.origin !== erlaubt) return;
+    const f = document.getElementById("ncform"); if (!f) return;
+    const h = (e.data && typeof e.data === "object") ? parseInt(e.data.height) : parseInt(e.data);
+    if (h > 100) f.style.height = h + "px";
+  }, false);
+</script>
+</body>
+</html>
