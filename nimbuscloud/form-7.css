@@ -156,3 +156,5 @@ label.checkbox input, label.radio input {
 #form_datenschutz { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
 #form_datenschutz label.checkbox { font-weight: 400 !important; font-size: 13px !important; color: #dddddd !important; }
 #form_quelle { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
+#form_verlosung { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
+#form_verlosung label.checkbox { font-weight: 600 !important; font-size: 13px !important; border-color: #d61a26 !important; }
