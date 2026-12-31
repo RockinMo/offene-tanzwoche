@@ -29,7 +29,7 @@
   .logo img { display:block; height:44px; width:auto; }
 
   /* Hero */
-  .hero { padding:48px 0 40px; }
+  .hero { padding:48px 20px 40px; }
   .kicker { display:inline-block; background:var(--rot); color:#fff; font-weight:800; font-size:13px; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; }
   h1 { font-size:clamp(40px,12vw,68px); line-height:.95; font-weight:900; text-transform:uppercase; margin:18px 0 14px; }
   h1 span { color:var(--rot); }
@@ -79,6 +79,11 @@
   .ws .name { font-weight:900; font-size:22px; line-height:1.2; }
   .ws .info { font-size:14px; color:#bbb; }
 
+  .duo { display:block; position:relative; overflow:hidden; padding-top:17%; text-decoration:none; container-type:inline-size; }
+  .duo-datum { position:absolute; left:3.6%; top:0; font-weight:900; font-size:30cqw; line-height:1; letter-spacing:-.01em; color:var(--rot); }
+  .duo img { position:relative; display:block; width:100%; height:auto; }
+  .duo-band { position:absolute; left:-4%; width:108%; bottom:-7%; transform:rotate(-3deg); background:var(--rot); color:#fff; font-weight:900; font-size:5.2cqw; text-align:center; text-transform:uppercase; letter-spacing:.02em; padding:.5em 0 2em; }
+
   /* Formular */
   .formbox { background:transparent; min-height:200px; }
   .formbox iframe { width:100%; border:0; display:block; height:1100px; background:#0b0b0b; }
@@ -121,7 +126,7 @@
       <span class="pill rot">Gewinne 6 Monate tanzen</span>
     </div>
     <a class="cta" href="#plan">Wochenplan ansehen</a>
-    <p style="margin-top:14px;text-align:center;font-size:15px"><a href="#opening">Opening am So 24.01.: zwei Workshops</a></p>
+    <p style="margin-top:14px;text-align:center;font-size:15px"><a href="/workshops">Opening am So 24.01.: zwei Workshops</a></p>
   </div>
 
   <section>
@@ -139,13 +144,15 @@
   <section id="opening">
     <div class="wrap">
       <h2>Das <span>Opening</span></h2>
-      <p class="h2sub">Workshop-Sonntag, 24. Januar</p>
-      <p style="margin-bottom:16px;color:#ccc">Einen Tag vor der Offenen Tanzwoche starten wir mit zwei Workshops. Dafür brauchst du ein Ticket. Am Montag beginnt dann die kostenlose Offene Tanzwoche.</p>
-      <div class="ws"><div class="zeit">14:30–16:30 Uhr</div><div class="name">The Vinh</div><div class="info">Choreo · mit Tanzerfahrung (Intermediate/Advanced) · 30 €</div></div>
-      <div class="ws"><div class="zeit">17:00–18:30 Uhr</div><div class="name">Celine Ojo</div><div class="info">Dancehall · 20 €</div></div>
-      <p style="margin-top:14px"><b>Beide Workshops zusammen: 45 €</b><br><span style="color:#bbb;font-size:14px">Abendkasse jeweils 5 € mehr, nur solange Plätze frei sind.</span></p>
-      <p id="ticketinfo" style="margin-top:14px;font-weight:700">Der Ticketverkauf startet in Kürze.</p>
-      <a class="cta" id="ticketlink" href="#" target="_blank" rel="noopener" style="display:none;margin-top:14px">Tickets sichern</a>
+      <a class="duo" href="/workshops" aria-label="Alle Infos zum Workshop-Sonntag am 24. Januar">
+        <span class="duo-datum" aria-hidden="true">24.01.</span>
+        <img src="/img/opening-duo.webp" alt="Celine Ojo und The Vinh" width="1080" height="660">
+        <span class="duo-band">Workshop-Sonntag</span>
+      </a>
+      <p style="margin:20px 0 16px;color:#ccc">Am Sonntag, 24. Januar, eröffnen wir die Offene Tanzwoche mit zwei Workshops. Dafür brauchst du ein Ticket. Am Montag beginnt dann die kostenlose Offene Tanzwoche.</p>
+      <div class="ws"><div class="zeit">14:30–16:30 Uhr</div><div class="name">The Vinh</div><div class="info">Choreo · mit Tanzerfahrung</div></div>
+      <div class="ws"><div class="zeit">17:00–18:30 Uhr</div><div class="name">Celine Ojo</div><div class="info">Dancehall</div></div>
+      <a class="cta" href="/workshops" style="margin-top:16px">Infos &amp; Tickets</a>
     </div>
   </section>
 
@@ -210,14 +217,6 @@
   // ===== KONFIGURATION =====
   // Formular-Adresse aus Nimbuscloud einsetzen (ggf. mit &site=1 für Designdatei "form-1"):
   const FORM_URL = "https://bodylanguage-dc.nimbuscloud.at/?r=/forms/public/show-form/27&site=7";
-
-  // Ticket-Link für den Workshop-Sonntag: Adresse eintragen, dann erscheint der Knopf „Tickets sichern“ statt des Hinweises
-  const TICKET_URL = "";
-  if (TICKET_URL) {
-    const tl = document.getElementById("ticketlink");
-    tl.href = TICKET_URL; tl.style.display = "block";
-    document.getElementById("ticketinfo").style.display = "none";
-  }
 
   // Wochenplan 25.–31.01.2027 (Stand Nimbuscloud, 07.12.2026; confiDANCE und Dancehall einen Block früher, First Level ohne „Teens“, Minis bis 16:35, Mario 31.12.2026)
   const PLAN = [

@@ -24,6 +24,11 @@
       "source": "/vorort",
       "destination": "/da",
       "permanent": false
+    },
+    {
+      "source": "/workshop",
+      "destination": "/workshops",
+      "permanent": false
     }
   ]
 }
