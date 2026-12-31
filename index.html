@@ -73,6 +73,12 @@
   .gutschein li { margin-bottom:6px; }
   .gutschein .frist { margin-top:14px; font-weight:800; }
 
+  /* Opening */
+  .ws { background:var(--grau); padding:16px; margin-bottom:8px; border-left:4px solid var(--rot); }
+  .ws .zeit { font-weight:800; font-size:14px; color:#ccc; }
+  .ws .name { font-weight:900; font-size:22px; line-height:1.2; }
+  .ws .info { font-size:14px; color:#bbb; }
+
   /* Formular */
   .formbox { background:transparent; min-height:200px; }
   .formbox iframe { width:100%; border:0; display:block; height:1100px; background:#0b0b0b; }
@@ -115,6 +121,7 @@
       <span class="pill rot">Gewinne 6 Monate tanzen</span>
     </div>
     <a class="cta" href="#plan">Wochenplan ansehen</a>
+    <p style="margin-top:14px;text-align:center;font-size:15px"><a href="#opening">Opening am So 24.01.: zwei Workshops</a></p>
   </div>
 
   <section>
@@ -126,6 +133,19 @@
         <li><b>Kurz einchecken</b><small>Neu bei uns? Einfach Name und E-Mail eintragen – schon bist du dabei. Gleich hier auf der Seite oder vor Ort per QR-Code. Mitglieder müssen nichts ausfüllen.</small></li>
         <li><b>Tanzen!</b><small>Probier so viele Kurse aus, wie du magst.</small></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="opening">
+    <div class="wrap">
+      <h2>Das <span>Opening</span></h2>
+      <p class="h2sub">Workshop-Sonntag, 24. Januar</p>
+      <p style="margin-bottom:16px;color:#ccc">Einen Tag vor der Offenen Tanzwoche starten wir mit zwei Workshops. Dafür brauchst du ein Ticket. Am Montag beginnt dann die kostenlose Offene Tanzwoche.</p>
+      <div class="ws"><div class="zeit">14:30–16:30 Uhr</div><div class="name">The Vinh</div><div class="info">Choreo · mit Tanzerfahrung (Intermediate/Advanced) · 30 €</div></div>
+      <div class="ws"><div class="zeit">17:00–18:30 Uhr</div><div class="name">Celine Ojo</div><div class="info">Dancehall · 20 €</div></div>
+      <p style="margin-top:14px"><b>Beide Workshops zusammen: 45 €</b><br><span style="color:#bbb;font-size:14px">Abendkasse jeweils 5 € mehr, nur solange Plätze frei sind.</span></p>
+      <p id="ticketinfo" style="margin-top:14px;font-weight:700">Der Ticketverkauf startet in Kürze.</p>
+      <a class="cta" id="ticketlink" href="#" target="_blank" rel="noopener" style="display:none;margin-top:14px">Tickets sichern</a>
     </div>
   </section>
 
@@ -191,7 +211,15 @@
   // Formular-Adresse aus Nimbuscloud einsetzen (ggf. mit &site=1 für Designdatei "form-1"):
   const FORM_URL = "https://bodylanguage-dc.nimbuscloud.at/?r=/forms/public/show-form/27&site=7";
 
-  // Wochenplan 25.–31.01.2027 (Stand Nimbuscloud, 07.12.2026; confiDANCE und Dancehall einen Block früher, Mario 31.12.2026)
+  // Ticket-Link für den Workshop-Sonntag: Adresse eintragen, dann erscheint der Knopf „Tickets sichern“ statt des Hinweises
+  const TICKET_URL = "";
+  if (TICKET_URL) {
+    const tl = document.getElementById("ticketlink");
+    tl.href = TICKET_URL; tl.style.display = "block";
+    document.getElementById("ticketinfo").style.display = "none";
+  }
+
+  // Wochenplan 25.–31.01.2027 (Stand Nimbuscloud, 07.12.2026; confiDANCE und Dancehall einen Block früher, First Level ohne „Teens“, Minis bis 16:35, Mario 31.12.2026)
   const PLAN = [
     { tag:"Mo", datum:"25.01.", kurse:[
       ["17:55–18:55","Kids II","9–11 Jahre"],
@@ -201,10 +229,10 @@
     { tag:"Di", datum:"26.01.", kurse:[
       ["16:45–17:45","Breakdance Kids","ab 8 Jahre"],
       ["16:45–17:45","Hip-Hop First Level","Einsteiger"],
-      ["17:55–18:55","Breakdance","Fortgeschrittene"],
+      ["17:55–18:55","Breakdance",""],
       ["17:55–18:55","Sexy R&B",""],
       ["19:05–20:05","Latin",""],
-      ["20:15–21:15","Hip-Hop Masterclass","wechselnde Trainer"],
+      ["20:15–21:15","Hip-Hop Masterclass","Fortgeschrittene"],
       ["20:15–21:15","Zumba","Fitness"],
     ]},
     { tag:"Mi", datum:"27.01.", kurse:[
@@ -213,10 +241,10 @@
       ["19:05–20:05","Zumba","Fitness"],
     ]},
     { tag:"Do", datum:"28.01.", kurse:[
-      ["15:45–16:45","Minis","3–5 Jahre"],
+      ["15:45–16:35","Minis","3–5 Jahre"],
       ["16:45–17:45","Kids I","6–8 Jahre"],
       ["16:45–17:45","Kids II","9–11 Jahre"],
-      ["17:55–18:55","Hip-Hop First Level Teens",""],
+      ["17:55–18:55","Hip-Hop First Level","Einsteiger"],
       ["17:55–18:55","confiDANCE",""],
       ["19:05–20:05","Hip-Hop 90s & 2000s",""],
       ["19:05–20:05","Dancehall",""],
