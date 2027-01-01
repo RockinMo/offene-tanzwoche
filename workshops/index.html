@@ -120,6 +120,26 @@
   tr.kombi td { color:#fff; background:var(--rot); }
   .wartet { border:2px solid var(--rot); padding:16px; text-align:center; font-weight:800; margin-top:24px; }
   .zurueck { font-size:14px; color:#ccc; }
+
+  /* Videos */
+  .person .txt p + p { margin-top:10px; }
+  .person h4 { margin:24px 0 10px; font-size:17px; font-weight:900; }
+  .videos { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .videos.breit { grid-template-columns:1fr; }
+  .video { display:block; text-decoration:none; min-width:0; }
+  .video b, .video small { display:block; }
+  .video b { margin-top:8px; font-size:15px; }
+  .video small { font-size:13px; color:#ccc; }
+  .vb { position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; border:0; overflow:hidden; background:#000; cursor:pointer; }
+  .breit .vb { aspect-ratio:16/9; }
+  .vb img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; opacity:.85; }
+  .vb i { position:absolute; left:10px; bottom:10px; width:52px; height:52px; border-radius:50%; background:var(--rot); }
+  .vb i::after { content:""; position:absolute; left:19px; top:14px; border-left:20px solid #fff; border-top:12px solid transparent; border-bottom:12px solid transparent; }
+  .vb:focus-visible, .video:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .vb iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .person .profil { margin-top:14px; font-weight:700; }
+  .person .hinweis { margin-top:12px; font-size:13px; color:#ccc; }
+  @media (min-width:600px) { .videos.breit { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -155,12 +175,20 @@
         <div class="txt">
           <div class="stil">Choreo</div>
           <h3>The Vinh</h3>
-          <p>The Vinh kommt für diesen Workshop aus Hannover zu uns. In zwei Stunden lernst du eine Choreo mit ihm. Er richtet sich an alle, die schon Tanzerfahrung haben. Für den ersten Einstieg ist er nicht geeignet.</p>
+          <p>The Vinh tanzt seit über 20 Jahren und ist in der Urban-Choreography-Szene kein Unbekannter. Er wird viel im Ausland gebucht. Am 24. Januar kommt er zu uns nach Dortmund.</p>
+          <p>Sein Stil ist sehr exakt und ganz eigen: Fließende Bewegungen treffen auf harte Stops. Das ist sein Markenzeichen. Und wenn er nicht gerade tanzt, ist er Papa.</p>
+          <p>In zwei Stunden lernst du eine Choreo mit ihm. Bring dafür Tanzerfahrung mit. Für den ersten Einstieg ist der Workshop nicht geeignet.</p>
           <dl class="fakten">
             <dt>Uhrzeit</dt><dd>14:30–16:30 Uhr</dd>
             <dt>Level</dt><dd>Intermediate/Advanced</dd>
             <dt>Preis</dt><dd>30 €</dd>
           </dl>
+          <h4>So tanzt The Vinh</h4>
+          <div class="videos">
+            <a class="video" href="https://www.instagram.com/p/DhIMtqDNEmE/" target="_blank" rel="noopener noreferrer"><span class="vb"><img src="/img/the-vinh.webp" alt="" loading="lazy"><i></i></span><b>Zu zweit</b><small>Auf Instagram ansehen</small></a>
+            <a class="video" href="https://www.instagram.com/p/DJ4JknTIXim/" target="_blank" rel="noopener noreferrer"><span class="vb"><img src="/img/the-vinh.webp" alt="" loading="lazy"><i></i></span><b>In der Gruppe</b><small>Auf Instagram ansehen</small></a>
+          </div>
+          <p class="profil"><a href="https://www.instagram.com/thevinhluong/" target="_blank" rel="noopener noreferrer">Mehr von ihm: @thevinhluong auf Instagram</a></p>
         </div>
       </article>
 
@@ -169,11 +197,18 @@
         <div class="txt">
           <div class="stil">Dancehall</div>
           <h3>Celine Ojo</h3>
-          <p>90 Minuten Dancehall mit Celine. Sie unterrichtet bei uns jeden Donnerstag confiDANCE und Dancehall. Wenn du nach dem Workshop weitertanzen möchtest, triffst du sie dort wieder.</p>
+          <p>Celine ist eine erfahrene Tänzerin und Trainerin, und Dancehall ist ihre Leidenschaft. In 90 Minuten zeigt sie dir authentische Moves aus verschiedenen Dancehall-Stilen, mit viel Energie.</p>
+          <p>Bei uns unterrichtet sie jeden Donnerstag confiDANCE und Dancehall. Wenn du nach dem Workshop weitertanzen möchtest, triffst du sie dort wieder.</p>
           <dl class="fakten">
             <dt>Uhrzeit</dt><dd>17:00–18:30 Uhr</dd>
             <dt>Preis</dt><dd>20 €</dd>
           </dl>
+          <h4>Choreos von Celine</h4>
+          <div class="videos breit">
+            <div class="video"><button class="vb" type="button" data-yt="B4wM9OBvbB4" aria-label="Video abspielen: Bum Pon It"><img src="/img/celine-ojo.webp" alt="" loading="lazy"><i></i></button><b>Bum Pon It</b><small><a href="https://www.youtube.com/watch?v=B4wM9OBvbB4" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen</a></small></div>
+            <div class="video"><button class="vb" type="button" data-yt="WSbnRMK7Z7U" aria-label="Video abspielen: In Charge"><img src="/img/celine-ojo.webp" alt="" loading="lazy"><i></i></button><b>In Charge</b><small><a href="https://www.youtube.com/watch?v=WSbnRMK7Z7U" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen</a></small></div>
+          </div>
+          <p class="hinweis">Erst wenn du ein Video startest, wird es von YouTube geladen. Dabei werden Daten an YouTube übertragen.</p>
         </div>
       </article>
     </div>
@@ -238,6 +273,20 @@
     k.href = TICKET_URL; k.style.display = "block";
     document.getElementById("wartet").style.display = "none";
   }
+
+  // Videos: YouTube erst nach dem Antippen laden
+  document.querySelectorAll('[data-yt]').forEach(function (k) {
+    k.addEventListener('click', function () {
+      var r = document.createElement('div'), f = document.createElement('iframe');
+      r.className = 'vb';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + k.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.title = k.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      r.appendChild(f); k.replaceWith(r); f.focus();
+    });
+  });
 </script>
 </body>
 </html>
