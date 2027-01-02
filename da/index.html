@@ -24,6 +24,7 @@
   .hinweis { font-size:13px; color:#999; margin-top:12px; }
   .hinweis a, .mehr a { color:#fff; }
   .mehr { text-align:center; padding:28px 0 40px; font-size:14px; color:#aaa; }
+  .eingecheckt .nur-vorher { display:none !important; }
 </style>
 </head>
 <body>
@@ -32,11 +33,11 @@
   <div class="intro">
     <span class="kicker">Offene Tanzwoche</span>
     <h1>Schön, dass du <span>da</span> bist!</h1>
-    <p><b style="color:#fff">Check dich kurz für die Offene Tanzwoche ein:</b> Name und E-Mail eintragen – und schon bist du dabei. Danach geht's direkt auf die Tanzfläche. Bei Kindern füllen bitte die Eltern aus. Schon Mitglied? Dann musst du nichts ausfüllen – viel Spaß!</p>
-    <p style="margin-top:10px"><b style="color:#fff">Zur Verlosung:</b> Teilnehmen kannst du nur mit dem Online-Check-in auf unserer Website, nicht hier vor Ort. <a href="/teilnahmebedingungen" style="color:#fff">Teilnahmebedingungen</a></p>
+    <p class="nur-vorher"><b style="color:#fff">Check dich kurz für die Offene Tanzwoche ein:</b> Name und E-Mail eintragen – und schon bist du dabei. Danach geht's direkt auf die Tanzfläche. Bei Kindern füllen bitte die Eltern aus. Schon Mitglied? Dann musst du nichts ausfüllen – viel Spaß!</p>
+    <p class="nur-vorher" style="margin-top:10px"><b style="color:#fff">Zur Verlosung:</b> Teilnehmen kannst du nur mit dem Online-Check-in auf unserer Website, nicht hier vor Ort. <a href="/teilnahmebedingungen" style="color:#fff">Teilnahmebedingungen</a></p>
   </div>
   <div id="formbox"></div>
-  <p class="hinweis">Infos zum Umgang mit deinen Daten findest du in unserer <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+  <p class="hinweis nur-vorher">Infos zum Umgang mit deinen Daten findest du in unserer <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
   <p class="mehr"><a href="/#plan">Wochenplan &amp; alle Infos zur Offenen Tanzwoche →</a></p>
 </main>
 <script>
@@ -66,6 +67,21 @@
     if (!(h > 100)) return;
     if (letzteHoehe && h < letzteHoehe - 300) scrollZumFormular();
     letzteHoehe = h;
+  }, false);
+
+  // Nach dem Einchecken nur noch die Bestätigung zeigen: Das Formular ist lang, die Bestätigung kurz
+  let formularWarLang = false;
+  window.addEventListener("message", function (e) {
+    if (!FORM_URL || e.origin !== new URL(FORM_URL).origin) return;
+    const h = (e.data && typeof e.data === "object") ? parseInt(e.data.height) : parseInt(e.data);
+    if (h > 700) formularWarLang = true;
+    if (!(h > 50) || !formularWarLang) return;
+    const fertig = h < 400, neu = fertig && !document.body.classList.contains("eingecheckt");
+    document.body.classList.toggle("eingecheckt", fertig);
+    if (neu) setTimeout(function () {
+      const ziel = document.getElementById("eintragen");
+      window.scrollTo({ top: ziel ? ziel.getBoundingClientRect().top + window.scrollY - 60 : 0, behavior: "instant" });
+    }, 100);
   }, false);
 </script>
 </body>

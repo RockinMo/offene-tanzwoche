@@ -99,6 +99,7 @@
   footer { padding:32px 0 48px; border-top:1px solid #222; font-size:14px; color:#aaa; }
   footer a { color:#fff; }
   footer .links { margin-top:12px; display:flex; gap:16px; flex-wrap:wrap; }
+  .eingecheckt .nur-vorher { display:none !important; }
 </style>
 </head>
 <body>
@@ -178,12 +179,12 @@
   <section id="eintragen">
     <div class="wrap">
       <h2>Online <span>einchecken</span></h2>
-      <p class="h2sub">freiwillig und in einer Minute erledigt</p>
-      <p style="margin-bottom:10px;color:#fff;font-weight:700">Du kannst auch ohne Online-Check-in kommen. Dann checkst du einfach in der Tanzschule ein.</p>
-      <p style="margin-bottom:16px;color:#ccc">Wenn du es vorab machst, sparst du vor Ort Zeit und kannst direkt lostanzen. Nur hier auf der Seite kannst du auch an der Verlosung teilnehmen. Für einen Kurs musst du dich noch nicht entscheiden. Bei Kindern füllen die Eltern das Formular aus. Mitglieder müssen sich in dieser Woche nicht einchecken.</p>
+      <p class="h2sub nur-vorher">freiwillig und in einer Minute erledigt</p>
+      <p class="nur-vorher" style="margin-bottom:10px;color:#fff;font-weight:700">Du kannst auch ohne Online-Check-in kommen. Dann checkst du einfach in der Tanzschule ein.</p>
+      <p class="nur-vorher" style="margin-bottom:16px;color:#ccc">Wenn du es vorab machst, sparst du vor Ort Zeit und kannst direkt lostanzen. Nur hier auf der Seite kannst du auch an der Verlosung teilnehmen. Für einen Kurs musst du dich noch nicht entscheiden. Bei Kindern füllen die Eltern das Formular aus. Mitglieder müssen sich in dieser Woche nicht einchecken.</p>
       <div class="formbox" id="formbox"></div>
-      <p class="hinweis" style="margin-top:12px">Infos zum Umgang mit deinen Daten findest du in unserer <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
-      <a class="fallback" id="fallback" href="#" target="_blank" rel="noopener">Formular lädt nicht? Hier in neuem Fenster öffnen →</a>
+      <p class="hinweis nur-vorher" style="margin-top:12px">Infos zum Umgang mit deinen Daten findest du in unserer <a href="https://www.majema.net/impressum" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+      <a class="fallback nur-vorher" id="fallback" href="#" target="_blank" rel="noopener">Formular lädt nicht? Hier in neuem Fenster öffnen →</a>
     </div>
   </section>
 
@@ -309,6 +310,21 @@
     if (!(h > 100)) return;
     if (letzteHoehe && h < letzteHoehe - 300) scrollZumFormular();
     letzteHoehe = h;
+  }, false);
+
+  // Nach dem Einchecken nur noch die Bestätigung zeigen: Das Formular ist lang, die Bestätigung kurz
+  let formularWarLang = false;
+  window.addEventListener("message", function (e) {
+    if (!FORM_URL || e.origin !== new URL(FORM_URL).origin) return;
+    const h = (e.data && typeof e.data === "object") ? parseInt(e.data.height) : parseInt(e.data);
+    if (h > 700) formularWarLang = true;
+    if (!(h > 50) || !formularWarLang) return;
+    const fertig = h < 400, neu = fertig && !document.body.classList.contains("eingecheckt");
+    document.body.classList.toggle("eingecheckt", fertig);
+    if (neu) setTimeout(function () {
+      const ziel = document.getElementById("eintragen");
+      window.scrollTo({ top: ziel ? ziel.getBoundingClientRect().top + window.scrollY - 60 : 0, behavior: "instant" });
+    }, 100);
   }, false);
 </script>
 </body>
