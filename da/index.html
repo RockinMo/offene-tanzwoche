@@ -40,7 +40,7 @@
   <p class="mehr"><a href="/#plan">Wochenplan &amp; alle Infos zur Offenen Tanzwoche →</a></p>
 </main>
 <script>
-  const FORM_URL = "https://bodylanguage-dc.nimbuscloud.at/?r=/forms/public/show-form/27&site=8&quelle=vor-ort";
+  const FORM_URL = "https://bodylanguage-dc.nimbuscloud.at/?r=/forms/public/show-form/29&frameId=ncform&quelle=vor-ort";
   document.getElementById("formbox").innerHTML = `<iframe id="ncform" src="${FORM_URL}" title="Eintragen Offene Tanzwoche" scrolling="no" frameborder="0"></iframe>`;
   window.addEventListener("message", function (e) {
     if (e.origin !== new URL(FORM_URL).origin) return;

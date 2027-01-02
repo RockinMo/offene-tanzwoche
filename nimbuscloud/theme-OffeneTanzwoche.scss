@@ -1,0 +1,76 @@
+/* majema: Formulare Offene Tanzwoche (Basistheme Cyborg, Modus Standard) */
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-display: swap; src: url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: swap; src: url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: swap; src: url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-display: swap; src: url('https://offene-tanzwoche.vercel.app/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+
+html, body, .public-form-page {
+  background: #0b0b0b !important;
+  color: #ffffff !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+  font-size: 16px;
+}
+.public-form-page .container, .public-form-page .container-fluid { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+.public-form-page .card, .public-form-page .card-body {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.nc-label { color: #ffffff !important; font-weight: 700 !important; font-size: 14px !important; margin-bottom: 8px !important; }
+.nc-required { color: #d61a26 !important; }
+
+.form-control, .form-select {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #333333 !important;
+  border-radius: 0 !important;
+  min-height: 50px;
+  padding: 12px 14px !important;
+  font-size: 16px !important;
+}
+.form-control:focus, .form-select:focus { border-color: #d61a26 !important; box-shadow: 0 0 0 1px #d61a26 !important; }
+
+.form-check {
+  background: #1a1a1a;
+  border: 1px solid #333333;
+  min-height: 48px;
+  margin: 0 0 8px 0 !important;
+  padding: 13px 14px 13px 46px !important;
+}
+.form-check .form-check-input {
+  float: left;
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 3px !important;
+  margin-left: -32px !important;
+  background-color: #ffffff;
+  border-color: #999999;
+}
+.form-check .form-check-input:checked { background-color: #d61a26 !important; border-color: #d61a26 !important; }
+.form-check .form-check-input:focus { border-color: #d61a26; box-shadow: 0 0 0 2px #d61a26 !important; }
+.form-check .form-check-label { display: block; color: #ffffff !important; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.nc-field-multi .form-check-label, .nc-field-consent .form-check-label { font-weight: 400; font-size: 13px; }
+
+.nc-field-info, .nc-field-info p { color: #bbbbbb !important; font-size: 13px !important; line-height: 1.5; }
+.public-form-page a { color: #ffffff !important; text-decoration: underline !important; }
+
+#nc-submit {
+  display: block !important;
+  width: 100% !important;
+  background: #d61a26 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 17px !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 16px !important;
+}
+#nc-submit:hover { background: #b5141f !important; }
+
+.public-form-page .alert { background: #1a1a1a !important; border: 0 !important; border-left: 4px solid #d61a26 !important; border-radius: 0 !important; color: #ffffff !important; font-weight: 700; }
